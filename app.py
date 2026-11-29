@@ -33,7 +33,7 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CSS PREMIUM: FIXED INPUT COLORS, PARALLAX, STARS, & 3D CUBE
+# CSS PREMIUM: FIXED INPUT COLORS (ANTI LIGHT/DARK MODE), PARALLAX, STARS, & 3D CUBE
 # ==============================================================================
 custom_css = """
 <style>
@@ -104,32 +104,30 @@ custom_css = """
     }
 
     /* ======================================================================== */
-    /* FIXED COLOR UNTUK SELURUH INPUT DI SIDEBAR (ANTI LIGHT MODE)             */
+    /* FIXED COLOR UNTUK SELURUH INPUT DI SIDEBAR (ANTI LIGHT/DARK MODE)        */
     /* ======================================================================== */
     
-    /* Label Text */
+    /* 1. Label Text */
     [data-testid="stSidebar"] label {
         color: #e8dcdc !important;
         font-weight: 500 !important;
         letter-spacing: 0.5px;
     }
 
-    /* --- 1 & 2. TEXT INPUT & NUMBER INPUT BOX --- */
-    /* Menggunakan selector BaseWeb dengan spesifisitas tinggi */
+    /* 2. Mengunci Background Container BaseWeb Input */
     [data-testid="stSidebar"] div[data-baseweb="input"],
     [data-testid="stSidebar"] div[data-baseweb="base-input"],
     [data-testid="stSidebar"] .st-emotion-cache-1inwz65,
     [data-testid="stSidebar"] .st-emotion-cache-ue6h4q,
     [data-testid="stSidebar"] [data-testid="stNumberInput"] > div {
         background-color: #2d1010 !important; /* Deep Dusty Burgundy */
-        border: 1px solid rgba(232, 168, 124, 0.3) !important;
+        border: 1px solid rgba(232, 168, 124, 0.4) !important;
         border-radius: 8px !important;
-        color: #ffffff !important;
         box-shadow: inset 0 2px 5px rgba(0,0,0,0.3) !important;
         transition: all 0.3s ease !important;
     }
 
-    /* Input Text & Placeholder */
+    /* 3. Mengunci Teks & Placeholder di dalam Input */
     [data-testid="stSidebar"] input {
         color: #ffffff !important;
         -webkit-text-fill-color: #ffffff !important;
@@ -141,20 +139,20 @@ custom_css = """
         opacity: 1 !important;
     }
 
-    /* Focus State (Saat kolom diklik) */
+    /* 4. Efek Fokus (Saat kolom diklik) */
     [data-testid="stSidebar"] div[data-baseweb="input"]:focus-within,
     [data-testid="stSidebar"] div[data-baseweb="base-input"]:focus-within,
     [data-testid="stSidebar"] [data-testid="stNumberInput"] > div:focus-within {
         background-color: #3a1515 !important; /* Sedikit lebih terang saat aktif */
         border-color: #e8a87c !important; /* Champagne Gold */
-        box-shadow: 0 0 12px rgba(232, 168, 124, 0.25) !important;
+        box-shadow: 0 0 12px rgba(232, 168, 124, 0.3) !important;
     }
 
-    /* --- 3. NUMBER INPUT (+/-) BUTTONS --- */
+    /* 5. Mengunci Tombol Plus/Minus pada Number Input */
     [data-testid="stSidebar"] [data-testid="stNumberInput"] button {
         background-color: #3a1515 !important;
         color: #e8a87c !important;
-        border: 1px solid rgba(232, 168, 124, 0.2) !important;
+        border: 1px solid rgba(232, 168, 124, 0.3) !important;
         border-radius: 6px !important;
         transition: all 0.2s ease !important;
     }
@@ -166,12 +164,13 @@ custom_css = """
     /* Menghilangkan background putih bawaan pada container tombol +/- */
     [data-testid="stSidebar"] [data-testid="stNumberInput"] button div {
         background-color: transparent !important;
+        color: inherit !important;
     }
 
-    /* --- 4. FILE UPLOADER DROPZONE --- */
+    /* 6. Mengunci Area File Uploader (.xlsx) */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] {
         background-color: #2d1010 !important;
-        border: 2px dashed rgba(232, 168, 124, 0.4) !important;
+        border: 2px dashed rgba(232, 168, 124, 0.5) !important;
         border-radius: 12px !important;
         transition: all 0.3s ease !important;
     }
@@ -180,32 +179,44 @@ custom_css = """
         border-color: #e8a87c !important;
     }
     
-    /* Teks Keterangan di File Uploader */
+    /* 7. Mengunci Teks Keterangan & Ikon di File Uploader */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] span,
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] small,
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] p,
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] div {
-        color: #e8dcdc !important; /* Warna teks terang */
+        color: #e8dcdc !important; 
     }
-    
-    /* Ikon di File Uploader */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] svg {
         fill: #e8a87c !important;
         stroke: #e8a87c !important;
     }
 
-    /* Tombol "Upload" / "Browse files" */
+    /* 8. Mengunci Tombol "Upload" / "Browse files" */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button {
         background: linear-gradient(135deg, #e8a87c 0%, #f5d6c6 100%) !important;
-        color: #1a0505 !important; /* Teks gelap agar kontras */
+        color: #1a0505 !important; 
         border: none !important;
         border-radius: 8px !important;
         font-weight: 700 !important;
         transition: all 0.3s ease !important;
     }
+    /* Memastikan teks di dalam tombol berwarna gelap */
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button * {
+        color: #1a0505 !important;
+    }
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button:hover {
         transform: translateY(-1px) scale(1.02) !important;
-        box-shadow: 0 4px 12px rgba(232, 168, 124, 0.5) !important;
+        box-shadow: 0 4px 12px rgba(232, 168, 124, 0.6) !important;
+    }
+
+    /* 9. Mengunci Autofill Browser (agar tidak jadi putih/kuning) */
+    [data-testid="stSidebar"] input:-webkit-autofill,
+    [data-testid="stSidebar"] input:-webkit-autofill:hover, 
+    [data-testid="stSidebar"] input:-webkit-autofill:focus, 
+    [data-testid="stSidebar"] input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px #2d1010 inset !important;
+        -webkit-text-fill-color: #ffffff !important;
+        transition: background-color 5000s ease-in-out 0s;
     }
 
     /* ======================================================================== */
