@@ -141,7 +141,7 @@ custom_css = """
     }
 
     /* ======================================================================== */
-    /* FIXED COLOR UNTUK SELURUH INPUT DI SIDEBAR                               */
+    /* FIXED COLOR UNTUK SELURUH INPUT & ALERT DI SIDEBAR                       */
     /* ======================================================================== */
     
     /* 1. Text Input & Number Input (Mengunci Total) */
@@ -186,9 +186,9 @@ custom_css = """
         color: #ffffff !important;
     }
 
-    /* 4. File Uploader Dropzone */
+    /* 4. File Uploader Dropzone (Area Utama Unggah) */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] {
-        background-color: #3a1717 !important;
+        background-color: #3a1717 !important; /* Warna Burgundy sesuai gambar 1 */
         border: 2px dashed #e8a87c !important;
         border-radius: 12px !important;
     }
@@ -221,7 +221,7 @@ custom_css = """
         color: #1a0505 !important;
     }
 
-    /* 5. File Uploader setelah file diunggah (Kotak abu-abu pada gambar Anda) */
+    /* 5. File Uploader setelah file diunggah (Kotak file) */
     [data-testid="stSidebar"] [data-testid="stUploadedFile"] {
         background-color: #2d1010 !important;
         border: 1px solid #e8a87c !important;
@@ -231,14 +231,19 @@ custom_css = """
         color: #ffffff !important;
     }
 
-    /* 6. Alert Box (Kotak Biru) */
+    /* 6. Alert Box (Kotak Pemberitahuan "Selamat Datang") */
     [data-testid="stAlert"] {
-        background-color: #3a1717 !important;
+        background-color: #3a1717 !important; /* Warna Burgundy, bukan biru */
         border: 1px solid #e8a87c !important;
         color: #ffffff !important;
+        border-radius: 12px !important;
     }
     [data-testid="stAlert"] * {
         color: #ffffff !important;
+    }
+    [data-testid="stAlert"] svg {
+        fill: #e8a87c !important;
+        stroke: #e8a87c !important;
     }
 
     /* ======================================================================== */
@@ -596,6 +601,7 @@ elif st.session_state["use_demo_data"]:
     except Exception as exc: st.error(f"❌ Gagal memuat demo: `{exc}`"); st.stop()
 
 if raw_df is None or raw_df.empty:
+    # Tampilan Alert ini sudah dipaksa berwarna burgundy oleh CSS di atas
     st.info("👋 **Selamat Datang di Auditraa.** Silakan unggah file Excel (.xlsx) melalui panel di sebelah kiri, atau klik **Muat Data Demo** untuk melihat simulasi kerja sistem.")
     st.stop()
 
@@ -644,7 +650,7 @@ with tab1:
             display_df = wp_df.copy()
             display_df["Evidence_Ref"] = display_df["Evidence_Ref"].replace("", "BUKTI BELUM TERSEDIA")
             
-            # MENGGUNAKAN PANDAS STYLER UNTUK MEMAKSA WARNA TABEL GELAP (ANTI LIGHT MODE)
+            # Pandas Styler untuk memaksa warna tabel gelap
             styled_df = display_df.style.format({
                 "Budget": "Rp {:,.0f}", "Actual": "Rp {:,.0f}",
                 "Variance": "Rp {:,.0f}", "Variance_Pct": "{:.2f}%",
