@@ -33,17 +33,26 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CSS PREMIUM: FIXED INPUT COLORS (ANTI LIGHT/DARK MODE), PARALLAX, STARS, & 3D CUBE
+# CSS PREMIUM: FORCE DARK MODE, FIXED INPUT COLORS, PARALLAX, STARS, & 3D CUBE
 # ==============================================================================
 custom_css = """
 <style>
+    /* Paksa browser untuk selalu menggunakan warna gelap (Anti Light Mode) */
+    :root {
+        color-scheme: dark !important;
+        --text-color: #ffffff !important;
+        --background-color: #1c0404 !important;
+        --secondary-background-color: #2d1010 !important;
+    }
+
     /* Import Font Elegan & Modern */
     @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap');
 
     /* Base Styling */
     html, body, [class*="css"] {
         font-family: 'Inter', sans-serif;
-        background-color: #1c0404; /* Fallback */
+        background-color: #1c0404 !important;
+        color: #ffffff !important;
         overflow-x: hidden;
     }
     h1, h2, h3, .brand-title {
@@ -132,7 +141,7 @@ custom_css = """
     }
 
     /* ======================================================================== */
-    /* FIXED COLOR UNTUK SELURUH INPUT DI SIDEBAR (ANTI LIGHT/DARK MODE)        */
+    /* FIXED COLOR UNTUK SELURUH INPUT & TABEL DI SIDEBAR (ANTI LIGHT MODE)     */
     /* ======================================================================== */
     
     /* 1. Label Text */
@@ -245,6 +254,16 @@ custom_css = """
         -webkit-box-shadow: 0 0 0 30px #2d1010 inset !important;
         -webkit-text-fill-color: #ffffff !important;
         transition: background-color 5000s ease-in-out 0s;
+    }
+
+    /* 10. MENGUNCI TABEL DATAFRAME AGAR TIDAK JADI PUTIH DI LIGHT MODE */
+    [data-testid="stDataFrame"] {
+        background-color: #2d1010 !important;
+        border: 1px solid rgba(232, 168, 124, 0.2) !important;
+        border-radius: 8px !important;
+    }
+    [data-testid="stDataFrame"] div {
+        color: #ffffff !important;
     }
 
     /* ======================================================================== */
