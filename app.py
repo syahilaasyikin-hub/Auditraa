@@ -104,24 +104,27 @@ custom_css = """
     }
 
     /* ======================================================================== */
-    /* FIXED COLOR FOR SIDEBAR INPUTS (DUSTY BURGUNDY / MUTED MAUVE)            */
+    /* FIXED COLOR UNTUK SELURUH INPUT DI SIDEBAR (ANTI LIGHT MODE)             */
     /* ======================================================================== */
     
     /* Label Text */
     [data-testid="stSidebar"] label {
-        color: #e8dcdc !important; /* Soft off-white */
+        color: #e8dcdc !important;
         font-weight: 500 !important;
         letter-spacing: 0.5px;
     }
 
-    /* Text Input & Number Input Box */
+    /* --- TEXT INPUT & NUMBER INPUT BOX --- */
+    /* Target inner wrapper BaseWeb */
     [data-testid="stSidebar"] [data-baseweb="input"],
-    [data-testid="stSidebar"] [data-baseweb="base-input"] {
-        background-color: #4a2222 !important; /* Dusty Burgundy */
-        border: 1px solid #7a3b3b !important;
+    [data-testid="stSidebar"] [data-baseweb="base-input"],
+    [data-testid="stSidebar"] .st-emotion-cache-1inwz65,
+    [data-testid="stSidebar"] .st-emotion-cache-ue6h4q {
+        background-color: #2d1010 !important; /* Deep Dusty Burgundy */
+        border: 1px solid rgba(232, 168, 124, 0.3) !important;
         border-radius: 8px !important;
         color: #ffffff !important;
-        box-shadow: inset 0 2px 4px rgba(0,0,0,0.2) !important;
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.3) !important;
         transition: all 0.3s ease !important;
     }
 
@@ -130,64 +133,64 @@ custom_css = """
         color: #ffffff !important;
         -webkit-text-fill-color: #ffffff !important;
         background-color: transparent !important;
+        font-weight: 500 !important;
     }
     [data-testid="stSidebar"] input::placeholder {
-        color: #bda0a0 !important; /* Muted mauve placeholder */
+        color: #a88a8a !important; /* Muted rose placeholder */
         opacity: 1 !important;
     }
 
-    /* Focus State for Inputs */
+    /* Focus State */
     [data-testid="stSidebar"] [data-baseweb="input"]:focus-within,
     [data-testid="stSidebar"] [data-baseweb="base-input"]:focus-within {
-        background-color: #5a2a2a !important; /* Slightly lighter dusty burgundy */
+        background-color: #3a1515 !important; /* Sedikit lebih terang saat diklik */
         border-color: #e8a87c !important; /* Champagne Gold */
-        box-shadow: 0 0 10px rgba(232, 168, 124, 0.3) !important;
+        box-shadow: 0 0 12px rgba(232, 168, 124, 0.25) !important;
     }
 
-    /* Number Input +/- Buttons */
+    /* --- NUMBER INPUT (+/-) BUTTONS --- */
     [data-testid="stSidebar"] [data-testid="stNumberInput"] button {
-        background-color: #5a2a2a !important;
+        background-color: #3a1515 !important;
         color: #e8a87c !important;
-        border: 1px solid #7a3b3b !important;
+        border: 1px solid rgba(232, 168, 124, 0.2) !important;
         border-radius: 6px !important;
         transition: all 0.2s ease !important;
     }
     [data-testid="stSidebar"] [data-testid="stNumberInput"] button:hover {
         background-color: #e8a87c !important;
         color: #2a0a0a !important;
+        box-shadow: 0 0 8px rgba(232, 168, 124, 0.4) !important;
     }
 
-    /* File Uploader Dropzone */
+    /* --- FILE UPLOADER DROPZONE --- */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] {
-        background-color: #4a2222 !important; /* Dusty Burgundy */
-        border: 2px dashed #7a3b3b !important;
+        background-color: #2d1010 !important;
+        border: 2px dashed rgba(232, 168, 124, 0.4) !important;
         border-radius: 12px !important;
         transition: all 0.3s ease !important;
     }
-    
-    /* File Uploader Hover Effect */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"]:hover {
-        background-color: #5a2a2a !important;
+        background-color: #3a1515 !important;
         border-color: #e8a87c !important;
     }
     
-    /* File Uploader Text */
+    /* Teks Keterangan di File Uploader */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] span,
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] small,
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] div {
-        color: #e8dcdc !important;
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] p {
+        color: #e8dcdc !important; /* Warna teks terang */
     }
     
-    /* File Uploader Icon */
+    /* Ikon di File Uploader */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] svg {
         fill: #e8a87c !important;
         stroke: #e8a87c !important;
     }
 
-    /* File Upload Button */
+    /* Tombol "Browse files" / "Upload" */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button {
         background: linear-gradient(135deg, #e8a87c 0%, #f5d6c6 100%) !important;
-        color: #1a0505 !important;
+        color: #1a0505 !important; /* Teks gelap agar kontras */
         border: none !important;
         border-radius: 8px !important;
         font-weight: 700 !important;
@@ -195,11 +198,11 @@ custom_css = """
     }
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button:hover {
         transform: translateY(-1px) scale(1.02) !important;
-        box-shadow: 0 4px 10px rgba(232, 168, 124, 0.4) !important;
+        box-shadow: 0 4px 12px rgba(232, 168, 124, 0.5) !important;
     }
 
     /* ======================================================================== */
-    /* UI ELEMENTS                                                              */
+    /* UI ELEMENTS MAIN AREA                                                    */
     /* ======================================================================== */
 
     @keyframes fadeInUp {
@@ -307,7 +310,7 @@ custom_css = """
     }
     @keyframes spinRing { 100% { transform: rotateX(70deg) rotateY(15deg) rotateZ(360deg); } }
 
-    /* Card & UI */
+    /* Card & UI Utama */
     div[data-testid="stVerticalBlockBorderWrapper"] {
         background: linear-gradient(145deg, rgba(60, 15, 15, 0.5), rgba(30, 5, 5, 0.7)) !important;
         backdrop-filter: blur(12px) !important;
@@ -325,6 +328,8 @@ custom_css = """
     [data-testid="stMetric"] { background: transparent; }
     [data-testid="stMetricValue"] { color: #ffffff !important; font-size: 2rem !important; font-weight: 700 !important; }
     [data-testid="stMetricLabel"] { color: #e8a87c !important; font-weight: 600 !important; text-transform: uppercase; font-size: 0.8rem !important; }
+    
+    /* Tombol Utama Streamlit */
     .stButton>button, .stDownloadButton>button {
         background: linear-gradient(135deg, #e8a87c 0%, #f5d6c6 100%) !important;
         color: #2a0a0a !important;
@@ -337,6 +342,8 @@ custom_css = """
         transform: translateY(-2px) scale(1.02) !important;
         box-shadow: 0 8px 25px rgba(232, 168, 124, 0.5) !important;
     }
+    
+    /* Tabs & Alerts */
     .stTabs [data-baseweb="tab-list"] { background-color: transparent; gap: 10px; border-bottom: 1px solid rgba(232, 168, 124, 0.2); padding-bottom: 10px; }
     .stTabs [data-baseweb="tab"] { background: rgba(255, 255, 255, 0.03); border-radius: 8px; color: #b3b3b3; padding: 10px 20px; }
     .stTabs [aria-selected="true"] { background: rgba(232, 168, 124, 0.1); border: 1px solid #e8a87c; color: #e8a87c !important; }
