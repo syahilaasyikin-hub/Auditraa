@@ -141,13 +141,13 @@ custom_css = """
     }
 
     /* ======================================================================== */
-    /* FIXED COLOR UNTUK SELURUH INPUT & ALERT DI SIDEBAR                       */
+    /* FIXED COLOR UNTUK SELURUH INPUT DI SIDEBAR                               */
     /* ======================================================================== */
     
-    /* 1. Text Input & Number Input (Mengunci Total) */
+    /* 1. Text Input & Number Input */
     [data-testid="stSidebar"] [data-testid="stTextInput"] > div > div > input,
     [data-testid="stSidebar"] [data-testid="stNumberInput"] > div > div > input {
-        background-color: #3a1717 !important; /* Burgundy Custom */
+        background-color: #3a1717 !important;
         color: #ffffff !important;
         -webkit-text-fill-color: #ffffff !important;
         border: 1px solid #e8a87c !important;
@@ -186,64 +186,82 @@ custom_css = """
         color: #ffffff !important;
     }
 
-    /* 4. File Uploader Dropzone (Area Utama Unggah) */
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] {
-        background-color: #3a1717 !important; /* Warna Burgundy sesuai gambar 1 */
+    /* ======================================================================== */
+    /* 4. FILE UPLOADER (AREA UNGGAH FILE) - FIX TOTAL                          */
+    /* ======================================================================== */
+    
+    /* Kotak Dropzone Utama */
+    [data-testid="stFileUploadDropzone"] {
+        background-color: #3a1717 !important;
         border: 2px dashed #e8a87c !important;
         border-radius: 12px !important;
     }
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"]:hover {
+    [data-testid="stFileUploadDropzone"]:hover {
         background-color: #4a1e1e !important;
         border-color: #ffffff !important;
     }
     
-    /* File Uploader Text & Icon */
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] span,
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] small,
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] p,
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] div {
+    /* Teks di dalam kotak (200MB per file, XLSX) */
+    [data-testid="stFileUploadDropzone"] span,
+    [data-testid="stFileUploadDropzone"] small,
+    [data-testid="stFileUploadDropzone"] div {
         color: #ffffff !important; 
     }
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] svg {
-        fill: #e8a87c !important;
-        stroke: #e8a87c !important;
-    }
 
-    /* File Uploader Button "Upload" */
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button {
-        background: linear-gradient(135deg, #e8a87c 0%, #f5d6c6 100%) !important;
-        color: #1a0505 !important; 
+    /* Tombol "Upload" */
+    [data-testid="stFileUploadDropzone"] button {
+        background-color: #e8a87c !important; /* Warna Emas */
         border: none !important;
-        border-radius: 8px !important;
-        font-weight: 700 !important;
+        color: #1a0505 !important; /* Teks Gelap */
+        border-radius: 6px !important;
+        font-weight: bold !important;
+        transition: all 0.3s ease !important;
     }
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button * {
+    [data-testid="stFileUploadDropzone"] button * {
         color: #1a0505 !important;
+        fill: #1a0505 !important;
+    }
+    [data-testid="stFileUploadDropzone"] button:hover {
+        background-color: #f5d6c6 !important;
+        transform: scale(1.05) !important;
+        box-shadow: 0 0 10px rgba(232, 168, 124, 0.5) !important;
     }
 
-    /* 5. File Uploader setelah file diunggah (Kotak file) */
-    [data-testid="stSidebar"] [data-testid="stUploadedFile"] {
+    /* Kotak File Setelah Berhasil Diunggah */
+    [data-testid="stFileUploaderFile"] {
         background-color: #2d1010 !important;
         border: 1px solid #e8a87c !important;
         border-radius: 8px !important;
     }
-    [data-testid="stSidebar"] [data-testid="stUploadedFile"] * {
+    [data-testid="stFileUploaderFile"] * {
         color: #ffffff !important;
+    }
+    [data-testid="stFileUploaderFile"] svg {
+        fill: #e8a87c !important;
     }
 
-    /* 6. Alert Box (Kotak Pemberitahuan "Selamat Datang") */
+    /* ======================================================================== */
+    /* 5. ALERT BOX (KOTAK "SELAMAT DATANG") - FIX TOTAL                        */
+    /* ======================================================================== */
     [data-testid="stAlert"] {
-        background-color: #3a1717 !important; /* Warna Burgundy, bukan biru */
-        border: 1px solid #e8a87c !important;
-        color: #ffffff !important;
+        background-color: #3a1717 !important; /* Warna Burgundy */
+        border: 1px solid #e8a87c !important; /* Border Emas */
         border-radius: 12px !important;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3) !important;
     }
-    [data-testid="stAlert"] * {
+    /* Menghapus background dalam (biasanya biru) */
+    [data-testid="stAlert"] > div {
+        background-color: transparent !important;
+    }
+    /* Memaksa teks dan ikon menjadi terang/emas */
+    [data-testid="stAlert"] p, 
+    [data-testid="stAlert"] span, 
+    [data-testid="stAlert"] div {
         color: #ffffff !important;
     }
     [data-testid="stAlert"] svg {
         fill: #e8a87c !important;
-        stroke: #e8a87c !important;
+        color: #e8a87c !important;
     }
 
     /* ======================================================================== */
@@ -601,7 +619,6 @@ elif st.session_state["use_demo_data"]:
     except Exception as exc: st.error(f"❌ Gagal memuat demo: `{exc}`"); st.stop()
 
 if raw_df is None or raw_df.empty:
-    # Tampilan Alert ini sudah dipaksa berwarna burgundy oleh CSS di atas
     st.info("👋 **Selamat Datang di Auditraa.** Silakan unggah file Excel (.xlsx) melalui panel di sebelah kiri, atau klik **Muat Data Demo** untuk melihat simulasi kerja sistem.")
     st.stop()
 
