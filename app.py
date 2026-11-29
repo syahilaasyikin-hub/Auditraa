@@ -33,7 +33,7 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CSS PREMIUM: FORCE DARK MODE, FIXED INPUT COLORS, PARALLAX, STARS, & 3D CUBE
+# CSS PREMIUM: FORCE BURGUNDY COLORS ON ALL WIDGETS (ANTI LIGHT MODE)
 # ==============================================================================
 custom_css = """
 <style>
@@ -141,128 +141,103 @@ custom_css = """
     }
 
     /* ======================================================================== */
-    /* FIXED COLOR UNTUK SELURUH INPUT & TABEL DI SIDEBAR (ANTI LIGHT MODE)     */
+    /* FIXED COLOR UNTUK SELURUH INPUT DI SIDEBAR                               */
     /* ======================================================================== */
     
-    /* 1. Label Text */
-    [data-testid="stSidebar"] label {
-        color: #e8dcdc !important;
-        font-weight: 500 !important;
-        letter-spacing: 0.5px;
-    }
-
-    /* 2. Mengunci Background Container BaseWeb Input */
-    [data-testid="stSidebar"] div[data-baseweb="input"],
-    [data-testid="stSidebar"] div[data-baseweb="base-input"],
-    [data-testid="stSidebar"] .st-emotion-cache-1inwz65,
-    [data-testid="stSidebar"] .st-emotion-cache-ue6h4q,
-    [data-testid="stSidebar"] [data-testid="stNumberInput"] > div {
-        background-color: #2d1010 !important; /* Deep Dusty Burgundy */
-        border: 1px solid rgba(232, 168, 124, 0.4) !important;
-        border-radius: 8px !important;
-        box-shadow: inset 0 2px 5px rgba(0,0,0,0.3) !important;
-        transition: all 0.3s ease !important;
-    }
-
-    /* 3. Mengunci Teks & Placeholder di dalam Input */
-    [data-testid="stSidebar"] input {
+    /* 1. Text Input & Number Input (Mengunci Total) */
+    [data-testid="stSidebar"] [data-testid="stTextInput"] > div > div > input,
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] > div > div > input {
+        background-color: #3a1717 !important; /* Burgundy Custom */
         color: #ffffff !important;
         -webkit-text-fill-color: #ffffff !important;
-        background-color: transparent !important;
+        border: 1px solid #e8a87c !important;
+        border-radius: 8px !important;
         font-weight: 500 !important;
-    }
-    [data-testid="stSidebar"] input::placeholder {
-        color: #a88a8a !important; /* Muted rose placeholder */
-        opacity: 1 !important;
-    }
-
-    /* 4. Efek Fokus (Saat kolom diklik) */
-    [data-testid="stSidebar"] div[data-baseweb="input"]:focus-within,
-    [data-testid="stSidebar"] div[data-baseweb="base-input"]:focus-within,
-    [data-testid="stSidebar"] [data-testid="stNumberInput"] > div:focus-within {
-        background-color: #3a1515 !important; /* Sedikit lebih terang saat aktif */
-        border-color: #e8a87c !important; /* Champagne Gold */
-        box-shadow: 0 0 12px rgba(232, 168, 124, 0.3) !important;
-    }
-
-    /* 5. Mengunci Tombol Plus/Minus pada Number Input */
-    [data-testid="stSidebar"] [data-testid="stNumberInput"] button {
-        background-color: #3a1515 !important;
-        color: #e8a87c !important;
-        border: 1px solid rgba(232, 168, 124, 0.3) !important;
-        border-radius: 6px !important;
-        transition: all 0.2s ease !important;
-    }
-    [data-testid="stSidebar"] [data-testid="stNumberInput"] button:hover {
-        background-color: #e8a87c !important;
-        color: #2a0a0a !important;
-        box-shadow: 0 0 8px rgba(232, 168, 124, 0.4) !important;
-    }
-    /* Menghilangkan background putih bawaan pada container tombol +/- */
-    [data-testid="stSidebar"] [data-testid="stNumberInput"] button div {
-        background-color: transparent !important;
-        color: inherit !important;
-    }
-
-    /* 6. Mengunci Area File Uploader (.xlsx) */
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] {
-        background-color: #2d1010 !important;
-        border: 2px dashed rgba(232, 168, 124, 0.5) !important;
-        border-radius: 12px !important;
-        transition: all 0.3s ease !important;
-    }
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"]:hover {
-        background-color: #3a1515 !important;
-        border-color: #e8a87c !important;
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.5) !important;
     }
     
-    /* 7. Mengunci Teks Keterangan & Ikon di File Uploader */
+    /* Fokus state */
+    [data-testid="stSidebar"] [data-testid="stTextInput"] > div > div > input:focus,
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] > div > div > input:focus {
+        background-color: #4a1e1e !important;
+        border-color: #ffffff !important;
+        box-shadow: 0 0 10px rgba(232, 168, 124, 0.5) !important;
+    }
+
+    /* 2. Tombol Plus/Minus pada Number Input */
+    [data-testid="stSidebar"] [data-testid="stNumberInputStepUp"],
+    [data-testid="stSidebar"] [data-testid="stNumberInputStepDown"] {
+        background-color: #2d1010 !important;
+        color: #e8a87c !important;
+        border: 1px solid #e8a87c !important;
+        border-radius: 6px !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stNumberInputStepUp"]:hover,
+    [data-testid="stSidebar"] [data-testid="stNumberInputStepDown"]:hover {
+        background-color: #e8a87c !important;
+        color: #2d1010 !important;
+    }
+
+    /* 3. Selectbox (Dropdown) */
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] > div > div {
+        background-color: #3a1717 !important;
+        border: 1px solid #e8a87c !important;
+        border-radius: 8px !important;
+        color: #ffffff !important;
+    }
+
+    /* 4. File Uploader Dropzone */
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] {
+        background-color: #3a1717 !important;
+        border: 2px dashed #e8a87c !important;
+        border-radius: 12px !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"]:hover {
+        background-color: #4a1e1e !important;
+        border-color: #ffffff !important;
+    }
+    
+    /* File Uploader Text & Icon */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] span,
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] small,
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] p,
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] div {
-        color: #e8dcdc !important; 
+        color: #ffffff !important; 
     }
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] svg {
         fill: #e8a87c !important;
         stroke: #e8a87c !important;
     }
 
-    /* 8. Mengunci Tombol "Upload" / "Browse files" */
+    /* File Uploader Button "Upload" */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button {
         background: linear-gradient(135deg, #e8a87c 0%, #f5d6c6 100%) !important;
         color: #1a0505 !important; 
         border: none !important;
         border-radius: 8px !important;
         font-weight: 700 !important;
-        transition: all 0.3s ease !important;
     }
-    /* Memastikan teks di dalam tombol berwarna gelap */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button * {
         color: #1a0505 !important;
     }
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button:hover {
-        transform: translateY(-1px) scale(1.02) !important;
-        box-shadow: 0 4px 12px rgba(232, 168, 124, 0.6) !important;
-    }
 
-    /* 9. Mengunci Autofill Browser (agar tidak jadi putih/kuning) */
-    [data-testid="stSidebar"] input:-webkit-autofill,
-    [data-testid="stSidebar"] input:-webkit-autofill:hover, 
-    [data-testid="stSidebar"] input:-webkit-autofill:focus, 
-    [data-testid="stSidebar"] input:-webkit-autofill:active {
-        -webkit-box-shadow: 0 0 0 30px #2d1010 inset !important;
-        -webkit-text-fill-color: #ffffff !important;
-        transition: background-color 5000s ease-in-out 0s;
-    }
-
-    /* 10. MENGUNCI TABEL DATAFRAME AGAR TIDAK JADI PUTIH DI LIGHT MODE */
-    [data-testid="stDataFrame"] {
+    /* 5. File Uploader setelah file diunggah (Kotak abu-abu pada gambar Anda) */
+    [data-testid="stSidebar"] [data-testid="stUploadedFile"] {
         background-color: #2d1010 !important;
-        border: 1px solid rgba(232, 168, 124, 0.2) !important;
+        border: 1px solid #e8a87c !important;
         border-radius: 8px !important;
     }
-    [data-testid="stDataFrame"] div {
+    [data-testid="stSidebar"] [data-testid="stUploadedFile"] * {
+        color: #ffffff !important;
+    }
+
+    /* 6. Alert Box (Kotak Biru) */
+    [data-testid="stAlert"] {
+        background-color: #3a1717 !important;
+        border: 1px solid #e8a87c !important;
+        color: #ffffff !important;
+    }
+    [data-testid="stAlert"] * {
         color: #ffffff !important;
     }
 
@@ -280,6 +255,12 @@ custom_css = """
         background: rgba(20, 5, 5, 0.6) !important;
         backdrop-filter: blur(20px);
         border-right: 1px solid rgba(232, 168, 124, 0.15);
+    }
+    
+    /* Label Text Sidebar */
+    [data-testid="stSidebar"] label {
+        color: #e8dcdc !important;
+        font-weight: 600 !important;
     }
 
     .header-container {
@@ -408,11 +389,10 @@ custom_css = """
         box-shadow: 0 8px 25px rgba(232, 168, 124, 0.5) !important;
     }
     
-    /* Tabs & Alerts */
+    /* Tabs */
     .stTabs [data-baseweb="tab-list"] { background-color: transparent; gap: 10px; border-bottom: 1px solid rgba(232, 168, 124, 0.2); padding-bottom: 10px; }
     .stTabs [data-baseweb="tab"] { background: rgba(255, 255, 255, 0.03); border-radius: 8px; color: #b3b3b3; padding: 10px 20px; }
     .stTabs [aria-selected="true"] { background: rgba(232, 168, 124, 0.1); border: 1px solid #e8a87c; color: #e8a87c !important; }
-    [data-testid="stAlert"] { background-color: rgba(60, 15, 15, 0.8) !important; border: 1px solid #e8a87c !important; border-radius: 10px; }
 </style>
 """
 st.markdown(custom_css, unsafe_allow_html=True)
@@ -663,13 +643,20 @@ with tab1:
             st.markdown("#### 📋 Tabel Kertas Kerja")
             display_df = wp_df.copy()
             display_df["Evidence_Ref"] = display_df["Evidence_Ref"].replace("", "BUKTI BELUM TERSEDIA")
-            st.dataframe(
-                display_df.style.format({
-                    "Budget": "Rp {:,.0f}", "Actual": "Rp {:,.0f}",
-                    "Variance": "Rp {:,.0f}", "Variance_Pct": "{:.2f}%",
-                }), 
-                use_container_width=True, hide_index=True, height=380
-            )
+            
+            # MENGGUNAKAN PANDAS STYLER UNTUK MEMAKSA WARNA TABEL GELAP (ANTI LIGHT MODE)
+            styled_df = display_df.style.format({
+                "Budget": "Rp {:,.0f}", "Actual": "Rp {:,.0f}",
+                "Variance": "Rp {:,.0f}", "Variance_Pct": "{:.2f}%",
+            }).set_properties(**{
+                'background-color': '#2d1010',
+                'color': '#ffffff',
+                'border': '1px solid #3a1717'
+            }).set_table_styles([
+                {'selector': 'th', 'props': [('background-color', '#3a1717'), ('color', '#e8a87c'), ('font-weight', 'bold')]}
+            ])
+            
+            st.dataframe(styled_df, use_container_width=True, hide_index=True, height=380)
 
     with col_right:
         with st.container(border=True):
