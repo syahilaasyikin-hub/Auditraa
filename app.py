@@ -55,10 +55,11 @@ custom_css = """
         color: #ffffff !important;
         overflow-x: hidden;
     }
-    h1, h2, h3, .brand-title {
-        font-family: 'Outfit', sans-serif;
-    }
     
+    /* Warna Default untuk Semua Teks, Judul, dan Paragraf */
+    h1, h2, h3, h4, h5, h6 { color: #e8a87c !important; }
+    p, span, div, label { color: #ffffff !important; }
+
     /* Sembunyikan Menu & Footer Bawaan Streamlit */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
@@ -189,7 +190,7 @@ custom_css = """
         stroke: #e8a87c !important;
     }
 
-    /* File Uploader Card (Setelah File Diunggah) - PERBAIKAN UTAMA */
+    /* File Uploader Card (Setelah File Diunggah) */
     [data-testid="stSidebar"] [data-testid="stFileUploaderFile"] {
         background-color: #2d1010 !important;
         border: 1px solid #e8a87c !important;
@@ -217,18 +218,15 @@ custom_css = """
     /* PERBAIKAN TEKS & ELEMEN DI MAIN AREA (AI ASISTEN, TABEL, DLL)            */
     /* ======================================================================== */
 
-    /* Memperbaiki teks Header di dalam kontainer (seperti "AI Asisten") */
-    div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stMarkdownContainer"] h4,
-    div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stMarkdownContainer"] h3 {
-        color: #e8a87c !important; /* Warna Emas */
-    }
-
     /* Selectbox (Dropdown "Semua Akun") */
-    div[data-testid="stVerticalBlockBorderWrapper"] [data-baseweb="select"] > div {
+    div[data-testid="stSelectbox"] > div > div {
         background-color: #3a1717 !important;
         border: 1px solid #e8a87c !important;
         color: #ffffff !important;
         border-radius: 8px !important;
+    }
+    div[data-testid="stSelectbox"] svg {
+        fill: #e8a87c !important;
     }
     /* Menu Dropdown Selectbox */
     ul[data-testid="stSelectboxVirtualDropdown"] {
@@ -242,10 +240,6 @@ custom_css = """
     [data-testid="stDataFrame"] div {
         color: #ffffff !important;
     }
-    [data-testid="stDataFrame"] th {
-        color: #e8a87c !important;
-        background-color: #3a1717 !important;
-    }
 
     /* Expander (Peringatan Kritis) */
     [data-testid="stExpander"] {
@@ -257,6 +251,9 @@ custom_css = """
     }
     [data-testid="stExpander"] summary p {
         color: #ffffff !important;
+    }
+    [data-testid="stExpander"] div[role="region"] {
+        background-color: transparent !important;
     }
 
     /* Alert Box (Kotak Info Biru) */
@@ -665,13 +662,13 @@ with tab1:
             display_df = wp_df.copy()
             display_df["Evidence_Ref"] = display_df["Evidence_Ref"].replace("", "BUKTI BELUM TERSEDIA")
             
-            # Pandas Styler yang diperkuat
+            # Pandas Styler untuk memaksa warna tabel gelap
             styled_df = display_df.style.format({
                 "Budget": "Rp {:,.0f}", "Actual": "Rp {:,.0f}",
                 "Variance": "Rp {:,.0f}", "Variance_Pct": "{:.2f}%",
             }).set_properties(**{
                 'background-color': '#2d1010',
-                'color': '#ffffff !important',
+                'color': '#ffffff',
                 'border': '1px solid #3a1717'
             }).set_table_styles([
                 {'selector': 'th', 'props': [('background-color', '#3a1717'), ('color', '#e8a87c'), ('font-weight', 'bold')]}
