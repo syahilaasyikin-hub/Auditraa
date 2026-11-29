@@ -104,6 +104,98 @@ custom_css = """
     }
 
     /* ======================================================================== */
+    /* FIXED COLOR FOR SIDEBAR INPUTS (ANTI LIGHT/DARK MODE)                    */
+    /* ======================================================================== */
+    
+    /* Label Text */
+    [data-testid="stSidebar"] label, 
+    [data-testid="stSidebar"] .st-emotion-cache-1inwz65 {
+        color: #e0e0e0 !important;
+        font-weight: 500 !important;
+    }
+
+    /* Text Input & Number Input Box */
+    [data-testid="stSidebar"] [data-baseweb="input"],
+    [data-testid="stSidebar"] [data-baseweb="base-input"] {
+        background-color: #250606 !important; /* Deep Burgundy */
+        border: 1px solid rgba(232, 168, 124, 0.3) !important;
+        border-radius: 8px !important;
+        color: #ffffff !important;
+        transition: all 0.3s ease !important;
+    }
+
+    /* Input Text & Placeholder */
+    [data-testid="stSidebar"] input {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        background-color: transparent !important;
+    }
+    [data-testid="stSidebar"] input::placeholder {
+        color: #888888 !important;
+        opacity: 1 !important;
+    }
+
+    /* Focus State for Inputs */
+    [data-testid="stSidebar"] [data-baseweb="input"]:focus-within {
+        border-color: #e8a87c !important;
+        box-shadow: 0 0 0 2px rgba(232, 168, 124, 0.2) !important;
+        background-color: #2d0808 !important;
+    }
+
+    /* Number Input +/- Buttons */
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] button {
+        background-color: #3a0d0d !important;
+        color: #e8a87c !important;
+        border: 1px solid rgba(232, 168, 124, 0.2) !important;
+        transition: all 0.2s ease !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] button:hover {
+        background-color: #501212 !important;
+        color: #ffffff !important;
+    }
+
+    /* File Uploader Dropzone */
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] {
+        background-color: #250606 !important;
+        border: 2px dashed rgba(232, 168, 124, 0.4) !important;
+        border-radius: 12px !important;
+        transition: all 0.3s ease !important;
+    }
+    
+    /* File Uploader Text */
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] span,
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] small,
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] div {
+        color: #d1d1d1 !important;
+    }
+    
+    /* File Uploader Icon */
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] svg {
+        fill: #e8a87c !important;
+        stroke: #e8a87c !important;
+    }
+
+    /* File Uploader Hover Effect */
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"]:hover {
+        border-color: #e8a87c !important;
+        background-color: #2d0808 !important;
+    }
+
+    /* File Upload Button */
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button {
+        background: linear-gradient(135deg, #e8a87c 0%, #f5d6c6 100%) !important;
+        color: #1a0505 !important;
+        border: none !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+        transition: all 0.3s ease !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button:hover {
+        transform: translateY(-1px) scale(1.02) !important;
+        box-shadow: 0 4px 10px rgba(232, 168, 124, 0.4) !important;
+    }
+
+    /* ======================================================================== */
     /* UI ELEMENTS                                                              */
     /* ======================================================================== */
 
@@ -245,7 +337,6 @@ custom_css = """
     .stTabs [data-baseweb="tab-list"] { background-color: transparent; gap: 10px; border-bottom: 1px solid rgba(232, 168, 124, 0.2); padding-bottom: 10px; }
     .stTabs [data-baseweb="tab"] { background: rgba(255, 255, 255, 0.03); border-radius: 8px; color: #b3b3b3; padding: 10px 20px; }
     .stTabs [aria-selected="true"] { background: rgba(232, 168, 124, 0.1); border: 1px solid #e8a87c; color: #e8a87c !important; }
-    .stTextInput>div>div>input, .stNumberInput>div>div>input { background-color: rgba(0, 0, 0, 0.3) !important; border: 1px solid rgba(232, 168, 124, 0.2) !important; color: #fff !important; }
     [data-testid="stAlert"] { background-color: rgba(60, 15, 15, 0.8) !important; border: 1px solid #e8a87c !important; border-radius: 10px; }
 </style>
 """
@@ -547,7 +638,6 @@ with tab1:
             system_prompt_explain = "Anda adalah asisten auditor. Awali dengan: **[DRAFT - WAJIB REVIEW AUDITOR]**. HANYA gunakan angka dari JSON. Jika bukti kosong, tulis 'BUKTI BELUM TERSEDIA'."
             user_prompt_explain = f"Data: {target_payload}"
             
-            # Status dan placeholder output
             status_text = st.empty()
             status_text.info("⏳ Menghubungkan ke server AI... (Membaca data)")
             
@@ -556,7 +646,7 @@ with tab1:
             
             for chunk in call_llm_stream(system_prompt_explain, user_prompt_explain):
                 if full_text == "":
-                    status_text.empty() # Hapus status info saat teks pertama muncul
+                    status_text.empty()
                 full_text += chunk
                 response_placeholder.markdown(full_text + "▌")
                 
