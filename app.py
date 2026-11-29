@@ -55,11 +55,10 @@ custom_css = """
         color: #ffffff !important;
         overflow-x: hidden;
     }
+    h1, h2, h3, .brand-title {
+        font-family: 'Outfit', sans-serif;
+    }
     
-    /* Warna Default untuk Semua Teks, Judul, dan Paragraf */
-    h1, h2, h3, h4, h5, h6 { color: #e8a87c !important; }
-    p, span, div, label { color: #ffffff !important; }
-
     /* Sembunyikan Menu & Footer Bawaan Streamlit */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
@@ -142,124 +141,101 @@ custom_css = """
     }
 
     /* ======================================================================== */
-    /* FIXED COLOR UNTUK SELURUH INPUT & TEKS DI SIDEBAR                        */
+    /* FIXED COLOR UNTUK SELURUH INPUT DI SIDEBAR                               */
     /* ======================================================================== */
     
-    /* Label Text Sidebar */
-    [data-testid="stSidebar"] label {
-        color: #e8dcdc !important;
-        font-weight: 600 !important;
-    }
-
-    /* Text Input & Number Input */
-    [data-testid="stSidebar"] div[data-baseweb="input"],
-    [data-testid="stSidebar"] div[data-baseweb="base-input"],
-    [data-testid="stSidebar"] [data-testid="stNumberInput"] > div {
-        background-color: #3a1717 !important;
-        border: 1px solid #e8a87c !important;
-        border-radius: 8px !important;
-        box-shadow: inset 0 2px 5px rgba(0,0,0,0.5) !important;
-    }
-    [data-testid="stSidebar"] input {
+    /* 1. Text Input & Number Input (Mengunci Total) */
+    [data-testid="stSidebar"] [data-testid="stTextInput"] > div > div > input,
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] > div > div > input {
+        background-color: #3a1717 !important; /* Burgundy Custom */
         color: #ffffff !important;
         -webkit-text-fill-color: #ffffff !important;
+        border: 1px solid #e8a87c !important;
+        border-radius: 8px !important;
+        font-weight: 500 !important;
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.5) !important;
+    }
+    
+    /* Fokus state */
+    [data-testid="stSidebar"] [data-testid="stTextInput"] > div > div > input:focus,
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] > div > div > input:focus {
+        background-color: #4a1e1e !important;
+        border-color: #ffffff !important;
+        box-shadow: 0 0 10px rgba(232, 168, 124, 0.5) !important;
     }
 
-    /* Tombol Plus/Minus */
-    [data-testid="stSidebar"] [data-testid="stNumberInput"] button {
+    /* 2. Tombol Plus/Minus pada Number Input */
+    [data-testid="stSidebar"] [data-testid="stNumberInputStepUp"],
+    [data-testid="stSidebar"] [data-testid="stNumberInputStepDown"] {
         background-color: #2d1010 !important;
         color: #e8a87c !important;
         border: 1px solid #e8a87c !important;
+        border-radius: 6px !important;
     }
-    [data-testid="stSidebar"] [data-testid="stNumberInput"] button:hover {
+    [data-testid="stSidebar"] [data-testid="stNumberInputStepUp"]:hover,
+    [data-testid="stSidebar"] [data-testid="stNumberInputStepDown"]:hover {
         background-color: #e8a87c !important;
         color: #2d1010 !important;
     }
 
-    /* File Uploader Dropzone (Area Kosong) */
+    /* 3. Selectbox (Dropdown) */
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] > div > div {
+        background-color: #3a1717 !important;
+        border: 1px solid #e8a87c !important;
+        border-radius: 8px !important;
+        color: #ffffff !important;
+    }
+
+    /* 4. File Uploader Dropzone */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] {
         background-color: #3a1717 !important;
         border: 2px dashed #e8a87c !important;
         border-radius: 12px !important;
     }
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] * {
-        color: #ffffff !important;
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"]:hover {
+        background-color: #4a1e1e !important;
+        border-color: #ffffff !important;
+    }
+    
+    /* File Uploader Text & Icon */
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] span,
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] small,
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] p,
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] div {
+        color: #ffffff !important; 
     }
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] svg {
         fill: #e8a87c !important;
         stroke: #e8a87c !important;
     }
 
-    /* File Uploader Card (Setelah File Diunggah) */
-    [data-testid="stSidebar"] [data-testid="stFileUploaderFile"] {
-        background-color: #2d1010 !important;
-        border: 1px solid #e8a87c !important;
-        border-radius: 8px !important;
-    }
-    [data-testid="stSidebar"] [data-testid="stFileUploaderFile"] * {
-        color: #ffffff !important;
-        fill: #ffffff !important;
-    }
-    [data-testid="stSidebar"] [data-testid="stFileUploaderFile"] svg {
-        fill: #e8a87c !important;
-    }
-
-    /* Tombol Upload */
+    /* File Uploader Button "Upload" */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button {
         background: linear-gradient(135deg, #e8a87c 0%, #f5d6c6 100%) !important;
-        color: #1a0505 !important;
+        color: #1a0505 !important; 
         border: none !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
     }
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button * {
         color: #1a0505 !important;
     }
 
-    /* ======================================================================== */
-    /* PERBAIKAN TEKS & ELEMEN DI MAIN AREA (AI ASISTEN, TABEL, DLL)            */
-    /* ======================================================================== */
-
-    /* Selectbox (Dropdown "Semua Akun") */
-    div[data-testid="stSelectbox"] > div > div {
-        background-color: #3a1717 !important;
+    /* 5. File Uploader setelah file diunggah (Kotak abu-abu pada gambar Anda) */
+    [data-testid="stSidebar"] [data-testid="stUploadedFile"] {
+        background-color: #2d1010 !important;
         border: 1px solid #e8a87c !important;
-        color: #ffffff !important;
         border-radius: 8px !important;
     }
-    div[data-testid="stSelectbox"] svg {
-        fill: #e8a87c !important;
-    }
-    /* Menu Dropdown Selectbox */
-    ul[data-testid="stSelectboxVirtualDropdown"] {
-        background-color: #2d1010 !important;
-    }
-    ul[data-testid="stSelectboxVirtualDropdown"] li {
+    [data-testid="stSidebar"] [data-testid="stUploadedFile"] * {
         color: #ffffff !important;
     }
 
-    /* Tabel DataFrame (Paksa Teks Berwarna Putih) */
-    [data-testid="stDataFrame"] div {
-        color: #ffffff !important;
-    }
-
-    /* Expander (Peringatan Kritis) */
-    [data-testid="stExpander"] {
-        border: 1px solid rgba(232, 168, 124, 0.3) !important;
-        border-radius: 12px !important;
-    }
-    [data-testid="stExpander"] summary {
-        color: #ffffff !important;
-    }
-    [data-testid="stExpander"] summary p {
-        color: #ffffff !important;
-    }
-    [data-testid="stExpander"] div[role="region"] {
-        background-color: transparent !important;
-    }
-
-    /* Alert Box (Kotak Info Biru) */
+    /* 6. Alert Box (Kotak Biru) */
     [data-testid="stAlert"] {
         background-color: #3a1717 !important;
         border: 1px solid #e8a87c !important;
+        color: #ffffff !important;
     }
     [data-testid="stAlert"] * {
         color: #ffffff !important;
@@ -279,6 +255,12 @@ custom_css = """
         background: rgba(20, 5, 5, 0.6) !important;
         backdrop-filter: blur(20px);
         border-right: 1px solid rgba(232, 168, 124, 0.15);
+    }
+    
+    /* Label Text Sidebar */
+    [data-testid="stSidebar"] label {
+        color: #e8dcdc !important;
+        font-weight: 600 !important;
     }
 
     .header-container {
@@ -662,7 +644,7 @@ with tab1:
             display_df = wp_df.copy()
             display_df["Evidence_Ref"] = display_df["Evidence_Ref"].replace("", "BUKTI BELUM TERSEDIA")
             
-            # Pandas Styler untuk memaksa warna tabel gelap
+            # MENGGUNAKAN PANDAS STYLER UNTUK MEMAKSA WARNA TABEL GELAP (ANTI LIGHT MODE)
             styled_df = display_df.style.format({
                 "Budget": "Rp {:,.0f}", "Actual": "Rp {:,.0f}",
                 "Variance": "Rp {:,.0f}", "Variance_Pct": "{:.2f}%",
