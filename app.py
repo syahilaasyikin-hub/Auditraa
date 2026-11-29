@@ -33,7 +33,7 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CSS PREMIUM: FIXED INPUT COLORS (ANTI LIGHT/DARK MODE), PARALLAX, STARS, & 3D CUBE
+# CSS PREMIUM: PARALLAX, STARS, INTERACTIVE 3D HOLOGRAPHIC CUBE
 # ==============================================================================
 custom_css = """
 <style>
@@ -104,123 +104,7 @@ custom_css = """
     }
 
     /* ======================================================================== */
-    /* FIXED COLOR UNTUK SELURUH INPUT DI SIDEBAR (ANTI LIGHT/DARK MODE)        */
-    /* ======================================================================== */
-    
-    /* 1. Label Text */
-    [data-testid="stSidebar"] label {
-        color: #e8dcdc !important;
-        font-weight: 500 !important;
-        letter-spacing: 0.5px;
-    }
-
-    /* 2. Mengunci Background Container BaseWeb Input */
-    [data-testid="stSidebar"] div[data-baseweb="input"],
-    [data-testid="stSidebar"] div[data-baseweb="base-input"],
-    [data-testid="stSidebar"] .st-emotion-cache-1inwz65,
-    [data-testid="stSidebar"] .st-emotion-cache-ue6h4q,
-    [data-testid="stSidebar"] [data-testid="stNumberInput"] > div {
-        background-color: #2d1010 !important; /* Deep Dusty Burgundy */
-        border: 1px solid rgba(232, 168, 124, 0.4) !important;
-        border-radius: 8px !important;
-        box-shadow: inset 0 2px 5px rgba(0,0,0,0.3) !important;
-        transition: all 0.3s ease !important;
-    }
-
-    /* 3. Mengunci Teks & Placeholder di dalam Input */
-    [data-testid="stSidebar"] input {
-        color: #ffffff !important;
-        -webkit-text-fill-color: #ffffff !important;
-        background-color: transparent !important;
-        font-weight: 500 !important;
-    }
-    [data-testid="stSidebar"] input::placeholder {
-        color: #a88a8a !important; /* Muted rose placeholder */
-        opacity: 1 !important;
-    }
-
-    /* 4. Efek Fokus (Saat kolom diklik) */
-    [data-testid="stSidebar"] div[data-baseweb="input"]:focus-within,
-    [data-testid="stSidebar"] div[data-baseweb="base-input"]:focus-within,
-    [data-testid="stSidebar"] [data-testid="stNumberInput"] > div:focus-within {
-        background-color: #3a1515 !important; /* Sedikit lebih terang saat aktif */
-        border-color: #e8a87c !important; /* Champagne Gold */
-        box-shadow: 0 0 12px rgba(232, 168, 124, 0.3) !important;
-    }
-
-    /* 5. Mengunci Tombol Plus/Minus pada Number Input */
-    [data-testid="stSidebar"] [data-testid="stNumberInput"] button {
-        background-color: #3a1515 !important;
-        color: #e8a87c !important;
-        border: 1px solid rgba(232, 168, 124, 0.3) !important;
-        border-radius: 6px !important;
-        transition: all 0.2s ease !important;
-    }
-    [data-testid="stSidebar"] [data-testid="stNumberInput"] button:hover {
-        background-color: #e8a87c !important;
-        color: #2a0a0a !important;
-        box-shadow: 0 0 8px rgba(232, 168, 124, 0.4) !important;
-    }
-    /* Menghilangkan background putih bawaan pada container tombol +/- */
-    [data-testid="stSidebar"] [data-testid="stNumberInput"] button div {
-        background-color: transparent !important;
-        color: inherit !important;
-    }
-
-    /* 6. Mengunci Area File Uploader (.xlsx) */
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] {
-        background-color: #2d1010 !important;
-        border: 2px dashed rgba(232, 168, 124, 0.5) !important;
-        border-radius: 12px !important;
-        transition: all 0.3s ease !important;
-    }
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"]:hover {
-        background-color: #3a1515 !important;
-        border-color: #e8a87c !important;
-    }
-    
-    /* 7. Mengunci Teks Keterangan & Ikon di File Uploader */
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] span,
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] small,
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] p,
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] div {
-        color: #e8dcdc !important; 
-    }
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] svg {
-        fill: #e8a87c !important;
-        stroke: #e8a87c !important;
-    }
-
-    /* 8. Mengunci Tombol "Upload" / "Browse files" */
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button {
-        background: linear-gradient(135deg, #e8a87c 0%, #f5d6c6 100%) !important;
-        color: #1a0505 !important; 
-        border: none !important;
-        border-radius: 8px !important;
-        font-weight: 700 !important;
-        transition: all 0.3s ease !important;
-    }
-    /* Memastikan teks di dalam tombol berwarna gelap */
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button * {
-        color: #1a0505 !important;
-    }
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button:hover {
-        transform: translateY(-1px) scale(1.02) !important;
-        box-shadow: 0 4px 12px rgba(232, 168, 124, 0.6) !important;
-    }
-
-    /* 9. Mengunci Autofill Browser (agar tidak jadi putih/kuning) */
-    [data-testid="stSidebar"] input:-webkit-autofill,
-    [data-testid="stSidebar"] input:-webkit-autofill:hover, 
-    [data-testid="stSidebar"] input:-webkit-autofill:focus, 
-    [data-testid="stSidebar"] input:-webkit-autofill:active {
-        -webkit-box-shadow: 0 0 0 30px #2d1010 inset !important;
-        -webkit-text-fill-color: #ffffff !important;
-        transition: background-color 5000s ease-in-out 0s;
-    }
-
-    /* ======================================================================== */
-    /* UI ELEMENTS MAIN AREA                                                    */
+    /* UI ELEMENTS                                                              */
     /* ======================================================================== */
 
     @keyframes fadeInUp {
@@ -328,7 +212,7 @@ custom_css = """
     }
     @keyframes spinRing { 100% { transform: rotateX(70deg) rotateY(15deg) rotateZ(360deg); } }
 
-    /* Card & UI Utama */
+    /* Card & UI */
     div[data-testid="stVerticalBlockBorderWrapper"] {
         background: linear-gradient(145deg, rgba(60, 15, 15, 0.5), rgba(30, 5, 5, 0.7)) !important;
         backdrop-filter: blur(12px) !important;
@@ -346,8 +230,6 @@ custom_css = """
     [data-testid="stMetric"] { background: transparent; }
     [data-testid="stMetricValue"] { color: #ffffff !important; font-size: 2rem !important; font-weight: 700 !important; }
     [data-testid="stMetricLabel"] { color: #e8a87c !important; font-weight: 600 !important; text-transform: uppercase; font-size: 0.8rem !important; }
-    
-    /* Tombol Utama Streamlit */
     .stButton>button, .stDownloadButton>button {
         background: linear-gradient(135deg, #e8a87c 0%, #f5d6c6 100%) !important;
         color: #2a0a0a !important;
@@ -360,11 +242,10 @@ custom_css = """
         transform: translateY(-2px) scale(1.02) !important;
         box-shadow: 0 8px 25px rgba(232, 168, 124, 0.5) !important;
     }
-    
-    /* Tabs & Alerts */
     .stTabs [data-baseweb="tab-list"] { background-color: transparent; gap: 10px; border-bottom: 1px solid rgba(232, 168, 124, 0.2); padding-bottom: 10px; }
     .stTabs [data-baseweb="tab"] { background: rgba(255, 255, 255, 0.03); border-radius: 8px; color: #b3b3b3; padding: 10px 20px; }
     .stTabs [aria-selected="true"] { background: rgba(232, 168, 124, 0.1); border: 1px solid #e8a87c; color: #e8a87c !important; }
+    .stTextInput>div>div>input, .stNumberInput>div>div>input { background-color: rgba(0, 0, 0, 0.3) !important; border: 1px solid rgba(232, 168, 124, 0.2) !important; color: #fff !important; }
     [data-testid="stAlert"] { background-color: rgba(60, 15, 15, 0.8) !important; border: 1px solid #e8a87c !important; border-radius: 10px; }
 </style>
 """
@@ -666,6 +547,7 @@ with tab1:
             system_prompt_explain = "Anda adalah asisten auditor. Awali dengan: **[DRAFT - WAJIB REVIEW AUDITOR]**. HANYA gunakan angka dari JSON. Jika bukti kosong, tulis 'BUKTI BELUM TERSEDIA'."
             user_prompt_explain = f"Data: {target_payload}"
             
+            # Status dan placeholder output
             status_text = st.empty()
             status_text.info("⏳ Menghubungkan ke server AI... (Membaca data)")
             
@@ -674,7 +556,7 @@ with tab1:
             
             for chunk in call_llm_stream(system_prompt_explain, user_prompt_explain):
                 if full_text == "":
-                    status_text.empty()
+                    status_text.empty() # Hapus status info saat teks pertama muncul
                 full_text += chunk
                 response_placeholder.markdown(full_text + "▌")
                 
