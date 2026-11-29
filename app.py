@@ -141,7 +141,7 @@ custom_css = """
     }
 
     /* ======================================================================== */
-    /* FIXED COLOR UNTUK SELURUH INPUT & FILE UPLOADER DI SIDEBAR               */
+    /* FIXED COLOR UNTUK SELURUH INPUT DI SIDEBAR                               */
     /* ======================================================================== */
     
     /* 1. Text Input & Number Input */
@@ -187,48 +187,40 @@ custom_css = """
     }
 
     /* ======================================================================== */
-    /* 4. FILE UPLOADER (AREA UNGGAH FILE) - PAKSA BERWARNA BURGUNDY             */
+    /* 4. FILE UPLOADER (AREA UNGGAH FILE) - FIX TOTAL                          */
     /* ======================================================================== */
     
     /* Kotak Dropzone Utama */
     [data-testid="stFileUploadDropzone"] {
-        background-color: #3a1717 !important; /* Burgundy */
-        border: 2px dashed #e8a87c !important; /* Gold dashed */
+        background-color: #3a1717 !important;
+        border: 2px dashed #e8a87c !important;
         border-radius: 12px !important;
     }
-    
-    /* Inner section (Penyebab kotak menjadi abu-abu di beberapa versi Streamlit) */
-    [data-testid="stFileUploadDropzone"] > section {
-        background-color: transparent !important;
-    }
-
     [data-testid="stFileUploadDropzone"]:hover {
         background-color: #4a1e1e !important;
         border-color: #ffffff !important;
     }
     
-    /* Teks "200MB per file • XLSX" */
-    [data-testid="stFileUploadDropzone"] small,
+    /* Teks di dalam kotak (200MB per file, XLSX) */
     [data-testid="stFileUploadDropzone"] span,
+    [data-testid="stFileUploadDropzone"] small,
     [data-testid="stFileUploadDropzone"] div {
-        color: #e8dcdc !important; 
+        color: #ffffff !important; 
     }
 
-    /* Tombol "Upload" / "Browse files" */
+    /* Tombol "Upload" */
     [data-testid="stFileUploadDropzone"] button {
         background-color: #e8a87c !important; /* Warna Emas */
         border: none !important;
+        color: #1a0505 !important; /* Teks Gelap */
         border-radius: 6px !important;
-        font-weight: 700 !important;
+        font-weight: bold !important;
         transition: all 0.3s ease !important;
     }
-    
-    /* Teks dan Ikon di dalam Tombol Upload */
     [data-testid="stFileUploadDropzone"] button * {
-        color: #1a0505 !important; /* Teks Gelap */
-        fill: #1a0505 !important;  /* Ikon Gelap */
+        color: #1a0505 !important;
+        fill: #1a0505 !important;
     }
-    
     [data-testid="stFileUploadDropzone"] button:hover {
         background-color: #f5d6c6 !important;
         transform: scale(1.05) !important;
@@ -249,17 +241,16 @@ custom_css = """
     }
 
     /* ======================================================================== */
-    /* 5. ALERT BOX (KOTAK "SELAMAT DATANG") - PAKSA BERWARNA BURGUNDY          */
+    /* 5. ALERT BOX (KOTAK "SELAMAT DATANG") - FIX TOTAL                        */
     /* ======================================================================== */
     [data-testid="stAlert"] {
-        background-color: #3a1717 !important;
-        border: 1px solid #e8a87c !important;
+        background-color: #3a1717 !important; /* Warna Burgundy */
+        border: 1px solid #e8a87c !important; /* Border Emas */
         border-radius: 12px !important;
         box-shadow: 0 4px 10px rgba(0,0,0,0.3) !important;
     }
-    /* Menghapus background bawaan Streamlit di dalam Alert */
-    [data-testid="stAlert"] > div,
-    [data-testid="stAlert"] > div > div {
+    /* Menghapus background dalam (biasanya biru) */
+    [data-testid="stAlert"] > div {
         background-color: transparent !important;
     }
     /* Memaksa teks dan ikon menjadi terang/emas */
