@@ -104,23 +104,24 @@ custom_css = """
     }
 
     /* ======================================================================== */
-    /* FIXED COLOR FOR SIDEBAR INPUTS (ANTI LIGHT/DARK MODE)                    */
+    /* FIXED COLOR FOR SIDEBAR INPUTS (DUSTY BURGUNDY / MUTED MAUVE)            */
     /* ======================================================================== */
     
     /* Label Text */
-    [data-testid="stSidebar"] label, 
-    [data-testid="stSidebar"] .st-emotion-cache-1inwz65 {
-        color: #e0e0e0 !important;
+    [data-testid="stSidebar"] label {
+        color: #e8dcdc !important; /* Soft off-white */
         font-weight: 500 !important;
+        letter-spacing: 0.5px;
     }
 
     /* Text Input & Number Input Box */
     [data-testid="stSidebar"] [data-baseweb="input"],
     [data-testid="stSidebar"] [data-baseweb="base-input"] {
-        background-color: #250606 !important; /* Deep Burgundy */
-        border: 1px solid rgba(232, 168, 124, 0.3) !important;
+        background-color: #4a2222 !important; /* Dusty Burgundy */
+        border: 1px solid #7a3b3b !important;
         border-radius: 8px !important;
         color: #ffffff !important;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.2) !important;
         transition: all 0.3s ease !important;
     }
 
@@ -131,54 +132,56 @@ custom_css = """
         background-color: transparent !important;
     }
     [data-testid="stSidebar"] input::placeholder {
-        color: #888888 !important;
+        color: #bda0a0 !important; /* Muted mauve placeholder */
         opacity: 1 !important;
     }
 
     /* Focus State for Inputs */
-    [data-testid="stSidebar"] [data-baseweb="input"]:focus-within {
-        border-color: #e8a87c !important;
-        box-shadow: 0 0 0 2px rgba(232, 168, 124, 0.2) !important;
-        background-color: #2d0808 !important;
+    [data-testid="stSidebar"] [data-baseweb="input"]:focus-within,
+    [data-testid="stSidebar"] [data-baseweb="base-input"]:focus-within {
+        background-color: #5a2a2a !important; /* Slightly lighter dusty burgundy */
+        border-color: #e8a87c !important; /* Champagne Gold */
+        box-shadow: 0 0 10px rgba(232, 168, 124, 0.3) !important;
     }
 
     /* Number Input +/- Buttons */
     [data-testid="stSidebar"] [data-testid="stNumberInput"] button {
-        background-color: #3a0d0d !important;
+        background-color: #5a2a2a !important;
         color: #e8a87c !important;
-        border: 1px solid rgba(232, 168, 124, 0.2) !important;
+        border: 1px solid #7a3b3b !important;
+        border-radius: 6px !important;
         transition: all 0.2s ease !important;
     }
     [data-testid="stSidebar"] [data-testid="stNumberInput"] button:hover {
-        background-color: #501212 !important;
-        color: #ffffff !important;
+        background-color: #e8a87c !important;
+        color: #2a0a0a !important;
     }
 
     /* File Uploader Dropzone */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] {
-        background-color: #250606 !important;
-        border: 2px dashed rgba(232, 168, 124, 0.4) !important;
+        background-color: #4a2222 !important; /* Dusty Burgundy */
+        border: 2px dashed #7a3b3b !important;
         border-radius: 12px !important;
         transition: all 0.3s ease !important;
+    }
+    
+    /* File Uploader Hover Effect */
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"]:hover {
+        background-color: #5a2a2a !important;
+        border-color: #e8a87c !important;
     }
     
     /* File Uploader Text */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] span,
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] small,
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] div {
-        color: #d1d1d1 !important;
+        color: #e8dcdc !important;
     }
     
     /* File Uploader Icon */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] svg {
         fill: #e8a87c !important;
         stroke: #e8a87c !important;
-    }
-
-    /* File Uploader Hover Effect */
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"]:hover {
-        border-color: #e8a87c !important;
-        background-color: #2d0808 !important;
     }
 
     /* File Upload Button */
