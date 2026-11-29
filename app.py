@@ -33,7 +33,7 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CSS PREMIUM: PARALLAX, STARS, INTERACTIVE 3D HOLOGRAPHIC CUBE
+# CSS PREMIUM: FIXED INPUT COLORS, PARALLAX, STARS, & 3D CUBE
 # ==============================================================================
 custom_css = """
 <style>
@@ -114,12 +114,13 @@ custom_css = """
         letter-spacing: 0.5px;
     }
 
-    /* --- TEXT INPUT & NUMBER INPUT BOX --- */
-    /* Target inner wrapper BaseWeb */
-    [data-testid="stSidebar"] [data-baseweb="input"],
-    [data-testid="stSidebar"] [data-baseweb="base-input"],
+    /* --- 1 & 2. TEXT INPUT & NUMBER INPUT BOX --- */
+    /* Menggunakan selector BaseWeb dengan spesifisitas tinggi */
+    [data-testid="stSidebar"] div[data-baseweb="input"],
+    [data-testid="stSidebar"] div[data-baseweb="base-input"],
     [data-testid="stSidebar"] .st-emotion-cache-1inwz65,
-    [data-testid="stSidebar"] .st-emotion-cache-ue6h4q {
+    [data-testid="stSidebar"] .st-emotion-cache-ue6h4q,
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] > div {
         background-color: #2d1010 !important; /* Deep Dusty Burgundy */
         border: 1px solid rgba(232, 168, 124, 0.3) !important;
         border-radius: 8px !important;
@@ -140,15 +141,16 @@ custom_css = """
         opacity: 1 !important;
     }
 
-    /* Focus State */
-    [data-testid="stSidebar"] [data-baseweb="input"]:focus-within,
-    [data-testid="stSidebar"] [data-baseweb="base-input"]:focus-within {
-        background-color: #3a1515 !important; /* Sedikit lebih terang saat diklik */
+    /* Focus State (Saat kolom diklik) */
+    [data-testid="stSidebar"] div[data-baseweb="input"]:focus-within,
+    [data-testid="stSidebar"] div[data-baseweb="base-input"]:focus-within,
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] > div:focus-within {
+        background-color: #3a1515 !important; /* Sedikit lebih terang saat aktif */
         border-color: #e8a87c !important; /* Champagne Gold */
         box-shadow: 0 0 12px rgba(232, 168, 124, 0.25) !important;
     }
 
-    /* --- NUMBER INPUT (+/-) BUTTONS --- */
+    /* --- 3. NUMBER INPUT (+/-) BUTTONS --- */
     [data-testid="stSidebar"] [data-testid="stNumberInput"] button {
         background-color: #3a1515 !important;
         color: #e8a87c !important;
@@ -161,8 +163,12 @@ custom_css = """
         color: #2a0a0a !important;
         box-shadow: 0 0 8px rgba(232, 168, 124, 0.4) !important;
     }
+    /* Menghilangkan background putih bawaan pada container tombol +/- */
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] button div {
+        background-color: transparent !important;
+    }
 
-    /* --- FILE UPLOADER DROPZONE --- */
+    /* --- 4. FILE UPLOADER DROPZONE --- */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] {
         background-color: #2d1010 !important;
         border: 2px dashed rgba(232, 168, 124, 0.4) !important;
@@ -177,7 +183,8 @@ custom_css = """
     /* Teks Keterangan di File Uploader */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] span,
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] small,
-    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] p {
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] p,
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] div {
         color: #e8dcdc !important; /* Warna teks terang */
     }
     
@@ -187,7 +194,7 @@ custom_css = """
         stroke: #e8a87c !important;
     }
 
-    /* Tombol "Browse files" / "Upload" */
+    /* Tombol "Upload" / "Browse files" */
     [data-testid="stSidebar"] [data-testid="stFileUploadDropzone"] button {
         background: linear-gradient(135deg, #e8a87c 0%, #f5d6c6 100%) !important;
         color: #1a0505 !important; /* Teks gelap agar kontras */
